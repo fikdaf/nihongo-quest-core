@@ -5,8 +5,19 @@ Keep a Changelog, and versions follow semantic versioning.
 
 ## [Unreleased]
 
-- Question schema validator and public demo are on the roadmap. See the
-  README.
+- npm publishing and adoption work are next. See the README roadmap.
+
+## [0.3.0] - 2026-12-15
+
+### Added
+
+- JSON question pack and quest pack schemas with validators that collect
+  every problem in one pass, ready to gate hand written or AI generated
+  content.
+- `nihongo-quest validate` CLI for pack files, with a `--quest` mode.
+- `toExamDefinition` bridge from a validated pack to the CBT engine.
+- Sample pack of 20 original beginner questions and a static browser demo
+  that runs it.
 
 ## [0.2.0] - 2026-12-15
 
