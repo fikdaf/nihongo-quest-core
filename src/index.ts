@@ -49,3 +49,19 @@ export {
   countWeighted,
   remainingWeighted,
 } from "./text.js";
+
+export {
+  toExamDefinition,
+  validateQuestionPack,
+  validateQuestPack,
+} from "./schema.js";
+export type {
+  ExamFromPackOptions,
+  PackChoice,
+  PackQuestion,
+  PackSection,
+  QuestionKind,
+  QuestionPack,
+  QuestPack,
+  ValidationResult,
+} from "./schema.js";
