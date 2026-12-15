@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nihongo-quest-core demo</title>
+<meta name="description" content="Try the sample question pack from nihongo-quest-core, the open source engine for gamified Japanese exam preparation.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px 16px 48px;
+         background: #f7f3ec; color: #1c2430; }
+  @media (prefers-color-scheme: dark) { body { background: #14181f; color: #e8e4da; } }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  .sub { opacity: .75; margin-top: 0; }
+  .bar { height: 8px; background: rgba(128,128,128,.25); border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; background: #b3261e; width: 0; transition: width .3s; }
+  .meta { display: flex; justify-content: space-between; font-size: .9rem; opacity: .8; margin: 10px 0 18px; }
+  .prompt { font-size: 1.25rem; line-height: 1.9; margin: 18px 0; }
+  ruby rt { font-size: .55em; opacity: .75; }
+  .choices { display: grid; gap: 10px; }
+  button.choice { text-align: left; font-size: 1.05rem; padding: 14px 16px; border-radius: 10px;
+    border: 1px solid rgba(128,128,128,.45); background: transparent; color: inherit; cursor: pointer; }
+  button.choice:hover { border-color: #b3261e; }
+  button.choice.right { border-color: #1e7d32; background: rgba(30,125,50,.15); }
+  button.choice.wrong { border-color: #b3261e; background: rgba(179,38,30,.15); }
+  button.choice:disabled { cursor: default; opacity: .9; }
+  .explain { margin: 16px 0; line-height: 1.6; }
+  .next { font-size: 1rem; padding: 12px 22px; border: 0; border-radius: 10px;
+    background: #19376d; color: #fff; cursor: pointer; }
+  footer { margin-top: 36px; font-size: .9rem; opacity: .75; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>nihongo-quest-core demo</h1>
+  <p class="sub">Twenty sample beginner questions from the open source engine for
+  gamified Japanese exam preparation. Pick an answer to see the explanation.</p>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="meta"><span id="where"></span><span id="score"></span></div>
+  <div id="app"></div>
+  <footer>
+    Built with <a href="https://github.com/fikdaf/nihongo-quest-core">nihongo-quest-core</a>,
+    MIT licensed. The questions are the bundled sample pack, free to copy and adapt.
+  </footer>
+</main>
+<script>
+const PACK = {"version": 1, "id": "sample-n5-starter", "title": "Sample N5 Starter Pack", "description": "Twenty original beginner questions that demonstrate the question pack format. Free to copy and adapt under the MIT license.", "sections": [{"id": "vocab", "title": "Vocabulary"}, {"id": "grammar", "title": "Grammar"}, {"id": "reading", "title": "Reading"}, {"id": "listening", "title": "Listening"}], "questions": [{"id": "v1", "sectionId": "vocab", "kind": "multiple_choice", "prompt": "「あした」の意味（いみ）はどれですか。", "choices": [{"id": "a", "text": "きのう"}, {"id": "b", "text": "あした"}, {"id": "c", "text": "きょう"}, {"id": "d", "text": "あさって"}], "correctChoiceId": "b", "explanation": "あした means tomorrow."}, {"id": "v2", "sectionId": "vocab", "kind": "multiple_choice", "prompt": "学校（がっこう）へ行（い）きます。「学校」の読（よ）み方（かた）はどれですか。", "choices": [{"id": "a", "text": "がくせい"}, {"id": "b", "text": "がっこう"}, {"id": "c", "text": "せんせい"}, {"id": "d", "text": "きょうしつ"}], "correctChoiceId": "b", "explanation": "学校 is read がっこう."}, {"id": "v3", "sectionId": "vocab", "kind": "multiple_choice", "prompt": "水（みず）を飲（の）みたいです。「飲む」の意味はどれですか。", "choices": [{"id": "a", "text": "たべる"}, {"id": "b", "text": "のむ"}, {"id": "c", "text": "かう"}, {"id": "d", "text": "みる"}], "correctChoiceId": "b", "explanation": "飲む means to drink."}, {"id": "v4", "sectionId": "vocab", "kind": "multiple_choice", "prompt": "今日（きょう）は暑（あつ）いです。反対（はんたい）の言葉（ことば）はどれですか。", "choices": [{"id": "a", "text": "さむい"}, {"id": "b", "text": "たかい"}, {"id": "c", "text": "やすい"}, {"id": "d", "text": "おおきい"}], "correctChoiceId": "a", "explanation": "The opposite of 暑い (hot) is 寒い (cold)."}, {"id": "v5", "sectionId": "vocab", "kind": "multiple_choice", "prompt": "電車（でんしゃ）で会社（かいしゃ）へ行きます。「電車」はどれですか。", "choices": [{"id": "a", "text": "バス"}, {"id": "b", "text": "じてんしゃ"}, {"id": "c", "text": "でんしゃ"}, {"id": "d", "text": "ひこうき"}], "correctChoiceId": "c", "explanation": "電車 means train."}, {"id": "g1", "sectionId": "grammar", "kind": "multiple_choice", "prompt": "わたしは学生（がくせい）＿＿。", "choices": [{"id": "a", "text": "です"}, {"id": "b", "text": "ます"}, {"id": "c", "text": "でしたか"}, {"id": "d", "text": "ません"}], "correctChoiceId": "a", "explanation": "A noun sentence ends with です."}, {"id": "g2", "sectionId": "grammar", "kind": "multiple_choice", "prompt": "毎朝（まいあさ）七時（しちじ）＿＿起（お）きます。", "choices": [{"id": "a", "text": "を"}, {"id": "b", "text": "に"}, {"id": "c", "text": "へ"}, {"id": "d", "text": "と"}], "correctChoiceId": "b", "explanation": "に marks the time of an action."}, {"id": "g3", "sectionId": "grammar", "kind": "multiple_choice", "prompt": "昨日（きのう）映画（えいが）を＿＿。", "choices": [{"id": "a", "text": "見ます"}, {"id": "b", "text": "見ました"}, {"id": "c", "text": "見たい"}, {"id": "d", "text": "見ませんか"}], "correctChoiceId": "b", "explanation": "昨日 needs the past form 見ました."}, {"id": "g4", "sectionId": "grammar", "kind": "multiple_choice", "prompt": "この本（ほん）はあの本＿＿高（たか）いです。", "choices": [{"id": "a", "text": "から"}, {"id": "b", "text": "まで"}, {"id": "c", "text": "より"}, {"id": "d", "text": "ほど"}], "correctChoiceId": "c", "explanation": "より marks the thing compared against."}, {"id": "g5", "sectionId": "grammar", "kind": "multiple_choice", "prompt": "雨（あめ）が降（ふ）っています。傘（かさ）を＿＿ください。", "choices": [{"id": "a", "text": "持って"}, {"id": "b", "text": "持つ"}, {"id": "c", "text": "持った"}, {"id": "d", "text": "持ちます"}], "correctChoiceId": "a", "explanation": "The te form plus ください makes a request."}, {"id": "r1", "sectionId": "reading", "kind": "reading", "prompt": "田中（たなか）さんは毎朝（まいあさ）六時（ろくじ）に起（お）きます。朝（あさ）ごはんを食（た）べて、七時（しちじ）に家（いえ）を出（で）ます。田中さんは何時（なんじ）に家を出ますか。", "choices": [{"id": "a", "text": "六時"}, {"id": "b", "text": "七時"}, {"id": "c", "text": "八時"}, {"id": "d", "text": "九時"}], "correctChoiceId": "b", "explanation": "The text says he leaves home at seven."}, {"id": "r2", "sectionId": "reading", "kind": "reading", "prompt": "この店（みせ）は月曜日（げつようび）から金曜日（きんようび）まで開（あ）いています。土曜日（どようび）と日曜日（にちようび）は休（やす）みです。店が休みの日はどれですか。", "choices": [{"id": "a", "text": "月曜日"}, {"id": "b", "text": "水曜日"}, {"id": "c", "text": "金曜日"}, {"id": "d", "text": "日曜日"}], "correctChoiceId": "d", "explanation": "The shop is closed on Saturday and Sunday."}, {"id": "r3", "sectionId": "reading", "kind": "reading", "prompt": "山田（やまだ）さんは日本語（にほんご）と英語（えいご）が話（はな）せます。中国語（ちゅうごくご）は少（すこ）しだけ話せます。山田さんが上手（じょうず）に話せる言葉はどれですか。", "choices": [{"id": "a", "text": "日本語と英語"}, {"id": "b", "text": "中国語だけ"}, {"id": "c", "text": "英語と中国語"}, {"id": "d", "text": "日本語だけ"}], "correctChoiceId": "a", "explanation": "She speaks Japanese and English well."}, {"id": "r4", "sectionId": "reading", "kind": "reading", "prompt": "図書館（としょかん）では本（ほん）を三冊（さんさつ）まで借（か）りることができます。二週間（にしゅうかん）借りることができます。本は何冊まで借りられますか。", "choices": [{"id": "a", "text": "一冊"}, {"id": "b", "text": "二冊"}, {"id": "c", "text": "三冊"}, {"id": "d", "text": "五冊"}], "correctChoiceId": "c", "explanation": "Up to three books can be borrowed."}, {"id": "r5", "sectionId": "reading", "kind": "reading", "prompt": "明日（あした）の天気（てんき）は晴（は）れです。気温（きおん）は二十五度（にじゅうごど）です。明日はどんな天気ですか。", "choices": [{"id": "a", "text": "雨"}, {"id": "b", "text": "雪"}, {"id": "c", "text": "曇り"}, {"id": "d", "text": "晴れ"}], "correctChoiceId": "d", "explanation": "Tomorrow will be sunny."}, {"id": "l1", "sectionId": "listening", "kind": "listening", "prompt": "音声（おんせい）を聞（き）いてください。男（おとこ）の人（ひと）は何時（なんじ）に起（お）きますか。スクリプト: 「わたしは毎朝六時に起きます。」", "choices": [{"id": "a", "text": "五時"}, {"id": "b", "text": "六時"}, {"id": "c", "text": "七時"}, {"id": "d", "text": "八時"}], "correctChoiceId": "b", "explanation": "The script says six o'clock."}, {"id": "l2", "sectionId": "listening", "kind": "listening", "prompt": "音声を聞いてください。女（おんな）の人は何（なに）を買（か）いましたか。スクリプト: 「昨日、赤いかばんを買いました。」", "choices": [{"id": "a", "text": "青いかばん"}, {"id": "b", "text": "赤いくつ"}, {"id": "c", "text": "赤いかばん"}, {"id": "d", "text": "黒いかばん"}], "correctChoiceId": "c", "explanation": "She bought a red bag."}, {"id": "l3", "sectionId": "listening", "kind": "listening", "prompt": "音声を聞いてください。駅（えき）はどこですか。スクリプト: 「駅は銀行のとなりにあります。」", "choices": [{"id": "a", "text": "銀行の前"}, {"id": "b", "text": "銀行のとなり"}, {"id": "c", "text": "銀行の中"}, {"id": "d", "text": "銀行の後ろ"}], "correctChoiceId": "b", "explanation": "The station is next to the bank."}, {"id": "l4", "sectionId": "listening", "kind": "listening", "prompt": "音声を聞いてください。男の人はどうして遅（おく）れましたか。スクリプト: 「電車が遅れたので、遅刻しました。」", "choices": [{"id": "a", "text": "寝坊したから"}, {"id": "b", "text": "雨が降ったから"}, {"id": "c", "text": "電車が遅れたから"}, {"id": "d", "text": "道が混んだから"}], "correctChoiceId": "c", "explanation": "He was late because the train was delayed."}, {"id": "l5", "sectionId": "listening", "kind": "listening", "prompt": "音声を聞いてください。女の人は何を飲（の）みたいですか。スクリプト: 「暑いですね。冷たいお茶が飲みたいです。」", "choices": [{"id": "a", "text": "熱いコーヒー"}, {"id": "b", "text": "冷たいお茶"}, {"id": "c", "text": "牛乳"}, {"id": "d", "text": "ジュース"}], "correctChoiceId": "b", "explanation": "She wants cold tea."}]};
+const sectionTitle = Object.fromEntries(PACK.sections.map(s => [s.id, s.title]));
+let index = 0, score = 0, locked = false;
+const app = document.getElementById("app");
+
+function ruby(text) {
+  return text.replace(/([\u3400-\u9fff\u3005]+)(?:（([^）]+)）|\(([^)]+)\))/g,
+    (_, base, a, b) => "<ruby>" + base + "<rt>" + (a || b) + "</rt></ruby>");
+}
+
+function render() {
+  locked = false;
+  const q = PACK.questions[index];
+  document.getElementById("fill").style.width = (index / PACK.questions.length * 100) + "%";
+  document.getElementById("where").textContent =
+    sectionTitle[q.sectionId] + " · Question " + (index + 1) + " of " + PACK.questions.length;
+  document.getElementById("score").textContent = "Score " + score;
+  app.innerHTML = '<p class="prompt">' + ruby(q.prompt) + '</p><div class="choices">' +
+    q.choices.map(c =>
+      '<button class="choice" data-id="' + c.id + '">' + ruby(c.text) + "</button>").join("") +
+    '</div><div id="after"></div>';
+  app.querySelectorAll("button.choice").forEach(btn =>
+    btn.addEventListener("click", () => answer(btn, q)));
+}
+
+function answer(btn, q) {
+  if (locked) return;
+  locked = true;
+  const right = btn.dataset.id === q.correctChoiceId;
+  if (right) score++;
+  app.querySelectorAll("button.choice").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.id === q.correctChoiceId) b.classList.add("right");
+    else if (b === btn) b.classList.add("wrong");
+  });
+  document.getElementById("score").textContent = "Score " + score;
+  document.getElementById("after").innerHTML =
+    '<p class="explain">' + (right ? "Correct. " : "Not quite. ") + q.explanation + "</p>" +
+    '<button class="next" id="next">' +
+    (index + 1 < PACK.questions.length ? "Next question" : "See result") + "</button>";
+  document.getElementById("next").addEventListener("click", () => {
+    index++;
+    if (index < PACK.questions.length) render(); else finish();
+  });
+}
+
+function finish() {
+  document.getElementById("fill").style.width = "100%";
+  document.getElementById("where").textContent = "Finished";
+  app.innerHTML = '<p class="prompt">You scored ' + score + " of " +
+    PACK.questions.length + ".</p>" +
+    '<p class="explain">This demo uses the sample pack that ships with the library. ' +
+    'Teachers can write their own packs in the same JSON format and validate them ' +
+    'with the nihongo-quest CLI before learners see them.</p>' +
+    '<button class="next" id="again">Try again</button>';
+  document.getElementById("again").addEventListener("click", () => {
+    index = 0; score = 0; render();
+  });
+}
+
+render();
+</script>
+</body>
+</html>
