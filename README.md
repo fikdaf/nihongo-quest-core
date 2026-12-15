@@ -13,11 +13,12 @@ You bring your own lessons and questions. The engine handles the rules.
 
 ## Status
 
-Early development. Version 0.2.0 ships the progression engine, the CBT exam
+Early development. Version 0.3.0 ships the progression engine, the CBT exam
 engine (locked sections, countdown, per section scoring, listening replay
-rules), a furigana parser, and weighted character counting for posts on X.
-A JSON question schema with a validator CLI and a public demo are next on
-the roadmap below.
+rules), a furigana parser, weighted character counting for posts on X, JSON
+question and quest pack schemas with a validator CLI, a free sample pack of
+20 original questions, and a public demo. Publishing the package to npm and
+growing real adoption are next on the roadmap below.
 
 ## Install
 
@@ -103,6 +104,25 @@ Sections lock once left, one countdown covers the whole exam, answers after
 time is up are refused, and listening audio refuses plays past its limit.
 A runnable version lives in [`examples/cbt.mjs`](examples/cbt.mjs).
 
+### Question packs and the validator CLI
+
+Content ships as JSON packs. A pack has sections and questions with choices,
+a correct choice, and an explanation. Validate any pack, hand written or AI
+generated, before learners see it:
+
+```bash
+npx nihongo-quest validate my-pack.json
+npx nihongo-quest validate my-quests.json --quest
+```
+
+The validator collects every problem instead of stopping at the first one,
+so a broken pack can be fixed in one pass. In code, `validateQuestionPack`
+and `validateQuestPack` return the same result, and `toExamDefinition`
+turns a valid pack into a CBT exam. The bundled
+[`examples/sample-pack.json`](examples/sample-pack.json) holds 20 original
+beginner questions across vocabulary, grammar, reading, and listening, and
+the static demo in the `demo` folder runs it in the browser.
+
 ### Furigana and text helpers
 
 - `parseFurigana(text)` turns `漢字（かんじ）` and `{漢字|かんじ}` notation
@@ -123,9 +143,9 @@ A runnable version lives in [`examples/cbt.mjs`](examples/cbt.mjs).
    Done in 0.2.0, together with weighted character counting for X posts.
 4. Question schema and validator CLI: a strict JSON format for questions
    and quests, so content written by teachers or generated with AI tools
-   can be checked automatically before it reaches learners.
+   can be checked automatically before it reaches learners. Done in 0.3.0.
 5. Public demo: a static web demo using the engine with free sample
-   questions.
+   questions. Done in 0.3.0, see the demo folder.
 
 ## Who this is for
 
