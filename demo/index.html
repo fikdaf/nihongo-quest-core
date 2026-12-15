@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nihongo-quest-core demo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#19376d">
 <meta name="description" content="Try the sample question pack from nihongo-quest-core, the open source engine for gamified Japanese exam preparation.">
 <style>
   :root { color-scheme: light dark; }
@@ -35,6 +38,7 @@
 <body>
 <main>
   <h1>nihongo-quest-core demo</h1>
+  <p class="sub"><button class="next" id="install" hidden>Install this demo as an app</button></p>
   <p class="sub">Twenty sample beginner questions from the open source engine for
   gamified Japanese exam preparation. Pick an answer to see the explanation.</p>
   <div class="bar"><div id="fill"></div></div>
@@ -107,6 +111,23 @@ function finish() {
 }
 
 render();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  document.getElementById("install").hidden = false;
+});
+document.getElementById("install").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  document.getElementById("install").hidden = true;
+});
 </script>
 </body>
 </html>
