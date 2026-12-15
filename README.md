@@ -11,6 +11,8 @@ plumbing: quest progression, XP, badges, exam sessions, timers, and scores.
 This project is that plumbing as a small, tested, dependency free library.
 You bring your own lessons and questions. The engine handles the rules.
 
+**Live demo:** https://nihongo-quest-demo.pages.dev/ (20 sample questions, no install needed)
+
 ## Status
 
 Early development. Version 0.3.0 ships the progression engine, the CBT exam
