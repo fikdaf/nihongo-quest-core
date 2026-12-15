@@ -13,10 +13,11 @@ You bring your own lessons and questions. The engine handles the rules.
 
 ## Status
 
-Early development. Version 0.1.0 ships the progression engine. The CBT exam
-engine (locked sections, timer, per section scoring, listening replay rules),
-a furigana parser, and a JSON question schema with a validator CLI are next
-on the roadmap below.
+Early development. Version 0.2.0 ships the progression engine, the CBT exam
+engine (locked sections, countdown, per section scoring, listening replay
+rules), a furigana parser, and weighted character counting for posts on X.
+A JSON question schema with a validator CLI and a public demo are next on
+the roadmap below.
 
 ## Install
 
@@ -75,13 +76,51 @@ A runnable version of this example lives in
 - `parseProgressState(value)` validates a state loaded from storage, for
   example after a JSON round trip.
 
+### CBT exam engine
+
+```ts
+import {
+  advanceSection,
+  answerQuestion,
+  createExamSession,
+  recordAudioPlay,
+  scoreExam,
+  submitExam,
+} from "nihongo-quest-core";
+
+let session = createExamSession(exam, Date.now());
+session = answerQuestion(session, exam, "q1", "a", Date.now());
+session = advanceSection(session, exam, Date.now()); // locks section one
+session = recordAudioPlay(session, exam, "q3", Date.now()); // max 2 plays
+session = submitExam(session, exam, Date.now());
+const result = scoreExam(session, exam);
+// result.sections: per section correct, total, answered, percent
+// result.scaledScore: estimate on the exam scale, for example 10 to 250
+// result.passed: against the exam passing score
+```
+
+Sections lock once left, one countdown covers the whole exam, answers after
+time is up are refused, and listening audio refuses plays past its limit.
+A runnable version lives in [`examples/cbt.mjs`](examples/cbt.mjs).
+
+### Furigana and text helpers
+
+- `parseFurigana(text)` turns `漢字（かんじ）` and `{漢字|かんじ}` notation
+  into text and ruby segments ready to render.
+- `stripFurigana(text)` keeps the base text, `furiganaReading(text)` keeps
+  the reading.
+- `countWeighted(text)` counts post length the way X does, with CJK
+  characters weighing double and URLs weighing 23.
+
 ## Roadmap
 
 1. Progression engine: XP, badges, phases, ordered unlocking. Done in 0.1.0.
 2. CBT exam engine: locked sections in exam order, a single countdown,
    per section scoring with a total score estimate, and listening questions
    that can be replayed at most twice, mirroring real JFT-Basic conditions.
+   Done in 0.2.0.
 3. Furigana parser: annotated Japanese text to structured ruby segments.
+   Done in 0.2.0, together with weighted character counting for X posts.
 4. Question schema and validator CLI: a strict JSON format for questions
    and quests, so content written by teachers or generated with AI tools
    can be checked automatically before it reaches learners.
