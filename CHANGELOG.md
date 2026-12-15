@@ -5,8 +5,20 @@ Keep a Changelog, and versions follow semantic versioning.
 
 ## [Unreleased]
 
-- CBT exam engine, furigana parser, and question schema validator are on
-  the roadmap. See the README.
+- Question schema validator and public demo are on the roadmap. See the
+  README.
+
+## [0.2.0] - 2026-12-15
+
+### Added
+
+- CBT exam engine: ordered sections that lock once left, one whole exam
+  countdown, per section scoring with a scaled total estimate and pass or
+  fail, and listening audio replay limits.
+- Furigana parser for parenthesized and explicit notation, plus base text
+  and reading extraction.
+- Weighted character counting for posts on X, where CJK characters count
+  double and URLs count 23.
 
 ## [0.1.0] - 2026-12-15
 
