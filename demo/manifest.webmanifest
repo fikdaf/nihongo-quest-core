@@ -1,0 +1,13 @@
+{
+  "name": "nihongo-quest-core demo",
+  "short_name": "Nihongo Quest",
+  "description": "Try the sample question pack from nihongo-quest-core, the open source engine for gamified Japanese exam preparation.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#19376d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
