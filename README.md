@@ -15,12 +15,12 @@ You bring your own lessons and questions. The engine handles the rules.
 
 ## Status
 
-Early development. Version 0.3.0 ships the progression engine, the CBT exam
-engine (locked sections, countdown, per section scoring, listening replay
-rules), a furigana parser, weighted character counting for posts on X, JSON
-question and quest pack schemas with a validator CLI, a free sample pack of
-20 original questions, and a public demo. Publishing the package to npm and
-growing real adoption are next on the roadmap below.
+Version 1.0.0 is the first stable release. It ships the progression engine,
+the CBT exam engine (locked sections, countdown, per section scoring,
+listening replay rules), a furigana parser, weighted character counting for
+posts on X, JSON question and quest pack schemas with a validator CLI, a
+free sample pack of 20 original questions, and an installable public demo.
+Growing real adoption with teachers and learners is next.
 
 ## Install
 
