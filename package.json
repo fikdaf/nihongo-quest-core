@@ -34,16 +34,25 @@
   "main": "dist/index.js",
   "name": "nihongo-quest-core",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "ci": "npm run lint && npm test",
     "lint": "tsc --noEmit -p tsconfig.json",
-    "test": "npm run build && node --test dist/*.test.js",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "test": "tsc -p tsconfig.json && node --test dist/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run ci && npm run build"
   },
   "type": "module",
   "types": "dist/index.d.ts",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "bin": {
     "nihongo-quest": "dist/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fikdaf/nihongo-quest-core.git"
+  },
+  "homepage": "https://nihongo-quest-demo.pages.dev/",
+  "bugs": {
+    "url": "https://github.com/fikdaf/nihongo-quest-core/issues"
   }
 }
