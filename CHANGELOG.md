@@ -5,7 +5,20 @@ Keep a Changelog, and versions follow semantic versioning.
 
 ## [Unreleased]
 
-- npm publishing and adoption work are next. See the README roadmap.
+- Adoption work with teachers and learners is next. See the README.
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- First stable release of the full engine: progression, CBT exams,
+  furigana parsing, weighted text counting, question and quest pack
+  schemas, and the validator CLI.
+- Installable PWA demo with offline support.
+
+### Changed
+
+- The published package no longer includes test files.
 
 ## [0.3.0] - 2026-12-15
 
